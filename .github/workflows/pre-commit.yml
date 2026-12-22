@@ -38,6 +38,7 @@ jobs:
           restore-keys: |
             pre-commit-${{ runner.os }}-py${{ steps.setup-python.outputs.python-version }}-
 
-
       - name: Run pre-commit
         uses: pre-commit/action@v3.0.1
+        env:
+          SKIP: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'no-commit-to-branch' || '' }}
