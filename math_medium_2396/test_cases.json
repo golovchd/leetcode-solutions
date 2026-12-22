@@ -1,0 +1,1 @@
+{"function_name": "isStrictlyPalindromic", "test_cases": [{"params": [9], "result": false}, {"params": [1], "result": true}, {"params": [2], "result": true}, {"params": [4], "result": false}]}
