@@ -1,0 +1,1 @@
+{"function_name": "isPalindrome", "test_cases": [{"value": 121, "result": true}, {"value": -121, "result": false}, {"value": 10, "result": false}]}

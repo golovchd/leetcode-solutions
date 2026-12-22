@@ -3,16 +3,40 @@ repos:
     hooks:
       - id: check-hooks-apply
       - id: check-useless-excludes
+  - repo: local
+    hooks:
+      - id: run-pytest
+        name: Run pytest
+        entry: uv run pytest
+        language: system
+        types: [python]
+        pass_filenames: false
+        verbose: true
+      - id: check-test-cases
+        name: Check test cases JSONs
+        entry: uv run check-test-cases
+        language: system
+        types: [json]
+        files: test_cases\.json$
+        exclude: src/test_solutions
+      - id: check-solutions
+        name: Run solution tests
+        entry: uv run check-solutions
+        language: system
+        types: [python]
+        exclude: src/test_solutions
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
       - id: check-added-large-files
-        args: [--maxkb=50]
+        args: [--maxkb=100]
       - id: check-case-conflict
       - id: check-docstring-first
+        exclude: src/test_solutions/test_data/good_data/bad_module.py
       - id: check-merge-conflict
       - id: check-shebang-scripts-are-executable
       - id: debug-statements
+        exclude: src/test_solutions/test_data/good_data/bad_module.py
       - id: destroyed-symlinks
       - id: detect-private-key
       - id: end-of-file-fixer
@@ -34,6 +58,7 @@ repos:
       - id: mypy
         args: ["--python-version=3.12"]
         additional_dependencies: [types-requests>=2.20.0, pytest>=7.1.2, types-PyYaml>=6.0.0, types-dataclasses>=0.6.0]
+        exclude: src/test_solutions/test_data/good_data/bad_module.py
   - repo: https://github.com/asottile/pyupgrade
     rev: v3.22.0
     hooks:

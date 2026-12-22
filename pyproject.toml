@@ -11,6 +11,46 @@ license = "MIT"
 license-files = ["LICEN[CS]E.*"]
 requires-python = ">=3.12,<3.15"
 
+[project.scripts]
+check-solutions = "test_solutions.check_solutions:main"
+check-test-cases = "test_solutions.check_test_cases:main"
+
+[tool.hatch.build]
+dev-mode-dirs = ["src"]
+packages = ["src/test_solutions"]
+only-include = ["src/test_solutions"]
+
+[tool.hatch.metadata]
+package-dir = "src"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.20.1",
+    "pytest>=8.3.5",
+    "pytest-cov>=4.0.0",
+    "pyfakefs>=5.9.1",
+    "pytest-mock",
+    "pre-commit>=4.7.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+minversion = "8.3"
+addopts = [
+    "--cov", "-v",
+    "--cov-report=xml",
+    "--cov-report=term-missing",
+    "--ignore=src/test_solutions/test_data"
+]
+[tool.coverage.run]
+omit = [
+    "src/test_solutions/test_data/*",
+    "src/test_solutions/tests/*",
+]
 
 [tool.isort]
 line_length = 100
+
+[tool.mypy]
+mypy_path = "src"
+explicit_package_bases = true
