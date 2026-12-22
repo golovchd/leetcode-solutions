@@ -3,7 +3,7 @@
 Link to problem: https://leetcode.com/problems/palindrome-number/description/
 Link to best submission:
 
-- https://leetcode.com/problems/palindrome-number/submissions/2190300923
+- https://leetcode.com/problems/palindrome-number/submissions/2222914122
 
 Given an integer x, return true if x is a palindrome, and false otherwise.
 
