@@ -43,8 +43,8 @@ def run_test(solution_file: Path) -> int:
     return result
 
 
-def main(argv: Iterable[str]) -> int:
-    args = parse_arguments("Runs Solutinos against test cases.", argv)
+def main(argv: Iterable[str] | None = None) -> int:
+    args = parse_arguments("Runs Solutinos against test cases.", argv or sys.argv)
 
     result = 0
     for test_file in args.files:
@@ -55,4 +55,4 @@ def main(argv: Iterable[str]) -> int:
 
 
 if __name__ == "__main__":
-    exit(main(sys.argv))
+    exit(main())

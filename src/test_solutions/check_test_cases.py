@@ -7,8 +7,8 @@ from test_solutions.utils import TEST_DATA, get_test_cases, parse_arguments
 logger = logging.getLogger(__name__)
 
 
-def main(argv: Iterable[str]) -> int:
-    args = parse_arguments("Check test case files.", argv)
+def main(argv: Iterable[str] | None = None) -> int:
+    args = parse_arguments("Check test case files.", argv or sys.argv)
 
     result = 0
     for test_file in args.files:
@@ -24,4 +24,4 @@ def main(argv: Iterable[str]) -> int:
 
 
 if __name__ == "__main__":
-    exit(main(sys.argv))
+    exit(main())
