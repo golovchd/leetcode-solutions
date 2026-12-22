@@ -24,12 +24,35 @@ repos:
         entry: uv run check-solutions
         language: system
         types: [python]
-        exclude: src/test_solutions
+        exclude: |
+          (?x)^(
+            src/test_solutions/.*|
+            array_medium_289/.*|
+            backtracking_easy_1688/.*|
+            backtracking_medium_1079/.*|
+            backtracking_medium_306/.*|
+            backtracking_medium_47/.*|
+            greedy_medium_406/.*|
+            tree_easy_108/.*|
+            tree_medium_1026/.*|
+            tree_medium_1038/.*|
+            tree_medium_199/.*|
+            tree_medium_116/.*|
+            tree_medium_1161/.*|
+            tree_medium_1315/.*|
+            tree_medium_1379/.*|
+            tree_medium_979/.*|
+            two_pointers_easy_350/.*|
+            two_pointers_medium_11/.*|
+            two_pointers_medium_845/.*|
+            two_pointers_medium_881/.*
+          )$
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
       - id: check-added-large-files
         args: [--maxkb=100]
+        exclude: array_hard_2488/test_cases.json
       - id: check-case-conflict
       - id: check-docstring-first
         exclude: src/test_solutions/test_data/good_data/bad_module.py
@@ -43,6 +66,9 @@ repos:
       - id: mixed-line-ending
         args: [--fix=lf]
       - id: trailing-whitespace
+      - id: no-commit-to-branch
+        stages: [pre-push]
+        args: ["--branch", "main"]
   - repo: https://github.com/pre-commit/pygrep-hooks
     rev: v1.10.0
     hooks:

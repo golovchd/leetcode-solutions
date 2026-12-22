@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from test_solutions.utils import (_DATA_CASES, _DATA_FUNC, configure_logging, get_test_cases,
-                                  load_class_from_path, parse_arguments)
+from test_solutions.utils import (_DATA_CASES, _DATA_FUNC, PARAMS_REF, configure_logging,
+                                  get_test_cases, load_class_from_path, parse_arguments)
 
 TEST_DIR = Path(__file__).resolve().parents[1] / "test_data"
 
@@ -23,9 +23,10 @@ class TestSolution:
         ("bad_case_2.json", ValueError, "Missing {_DATA_FUNC} in {test_data_file}"),
         ("bad_case_3.json", ValueError, "Missing {_DATA_CASES} in {test_data_file}"),
         ("bad_case_4.json", ValueError, "Missing {_DATA_FUNC} in {test_data_file}"),
-        ("bad_case_5.json", ValueError, "Bad test case {{'valueX': 121, 'result': True}} in {test_data_file}"),
-        ("bad_case_6.json", ValueError, "Bad test case {{'value': 121, 'resultX': True}} in {test_data_file}"),
+        ("bad_case_5.json", ValueError, r"Bad test case {{'paramsX': \[121\], 'result': True}} in {test_data_file}"),
+        ("bad_case_6.json", ValueError, r"Bad test case {{'params': \[121\], 'resultX': True}} in {test_data_file}"),
         ("bad_case_7.json", AttributeError, "'TestSolution' object has no attribute 'isPalindromeX'"),
+        ("bad_case_8.json", TypeError, "{PARAMS_REF} must be list"),
     ],
 )
 def test_get_test_cases(caplog, json_file: str, expected_exception: type[Exception] | None, message: str | None):
@@ -39,7 +40,7 @@ def test_get_test_cases(caplog, json_file: str, expected_exception: type[Excepti
             get_test_cases(test_data_file, TestSolution)
     else:
         with pytest.raises(expected_exception, match=message.format(
-                _DATA_FUNC=_DATA_FUNC, _DATA_CASES=_DATA_CASES, test_data_file=test_data_file)):
+                PARAMS_REF=PARAMS_REF, _DATA_FUNC=_DATA_FUNC, _DATA_CASES=_DATA_CASES, test_data_file=test_data_file)):
             get_test_cases(test_data_file, TestSolution)
 
 
