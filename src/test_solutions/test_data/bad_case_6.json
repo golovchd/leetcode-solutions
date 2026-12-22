@@ -1,1 +1,1 @@
-{"function_name": "isPalindrome", "test_cases": [{"value": 121, "resultX": true}]}
+{"function_name": "isPalindrome", "test_cases": [{"params": [121], "resultX": true}]}

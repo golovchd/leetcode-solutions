@@ -30,6 +30,7 @@ repos:
     hooks:
       - id: check-added-large-files
         args: [--maxkb=100]
+        exclude: array_hard_2488/test_cases.json
       - id: check-case-conflict
       - id: check-docstring-first
         exclude: src/test_solutions/test_data/good_data/bad_module.py

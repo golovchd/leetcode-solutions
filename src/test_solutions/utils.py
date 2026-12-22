@@ -11,7 +11,7 @@ _DATA_FUNC = "function_name"
 _DATA_CASES = "test_cases"
 
 TEST_DATA = "test_cases.json"
-VALUE_REF = "value"
+PARAMS_REF = "params"
 RESULT_REF = "result"
 
 LOG_LEVELS = [
@@ -54,8 +54,10 @@ def get_test_cases(test_data_file: Path, test_cls: type | None = None) -> tuple[
             raise ValueError(f"Missing {key} in {test_data_file}")
 
     for test_case in data[_DATA_CASES]:
-        if any(not key in test_case for key in [VALUE_REF, RESULT_REF]):
+        if any(not key in test_case for key in [PARAMS_REF, RESULT_REF]):
             raise ValueError(f"Bad test case {test_case} in {test_data_file}")
+        if not isinstance(test_case[PARAMS_REF], list):
+            raise TypeError(f"{PARAMS_REF} must be list")
 
     if test_cls is None:
         return data[_DATA_FUNC], data[_DATA_CASES]
