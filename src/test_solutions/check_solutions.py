@@ -9,7 +9,7 @@ from test_solutions.utils import (PARAMS_REF, RESULT_REF, TEST_DATA, get_test_ca
                                   load_class_from_path, parse_arguments)
 
 _CLASS_NAME = "Solution"
-_TEST_TIMEOUT = 5.0
+_TEST_TIMEOUT = 3.0
 
 logger = logging.getLogger(__name__)
 

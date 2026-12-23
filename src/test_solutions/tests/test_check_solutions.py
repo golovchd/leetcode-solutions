@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from test_solutions.check_solutions import main, run_test
+from test_solutions.check_solutions import call_test, main, run_test
 
 TEST_DIR = Path(__file__).resolve().parents[1] / "test_data"
 
@@ -22,6 +22,13 @@ TEST_DIR = Path(__file__).resolve().parents[1] / "test_data"
 def test_run_test(path: str, result: int):
     assert run_test(TEST_DIR / path) == result
 
+def test_call_test_timeout(mocker):
+    mocker.patch("test_solutions.check_solutions._TEST_TIMEOUT", 0.1)
+    solution_file = TEST_DIR / "timeout_test/timeout.py"
+    function_name = "isPalindrome"
+    params = [121]
+    with pytest.raises(TimeoutError):
+        call_test(solution_file, function_name, params)
 
 @pytest.mark.parametrize(
     "params, result",
