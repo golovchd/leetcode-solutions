@@ -37,10 +37,18 @@ class Solution:
     def checkValidString(self, s: str) -> bool:
         open_budget = 0
         close_budget = 0
-        for ch in s:
-            if ch == '(':
+        first_non_star = -1
+        n = len(s)
+        for i in range(len(s)):
+            if s[i] == '(':
                 open_budget += 1
-            elif ch == ')':
+                if first_non_star == -1:
+                    first_non_star = i
+            elif s[i] == ')':
                 close_budget += 1
-
-        return self.checkSubstring(0, s, open_budget, close_budget)
+                if first_non_star == -1:
+                    first_non_star  = i
+        if 2 * first_non_star - n > 0:
+            return self.checkSubstring(0, s[2 * first_non_star - n:], open_budget, close_budget)
+        else:
+            return self.checkSubstring(0, s, open_budget, close_budget)
