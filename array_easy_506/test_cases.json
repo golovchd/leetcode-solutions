@@ -1,0 +1,1 @@
+{"function_name": "findRelativeRanks", "test_cases": [{"params": [[5,4,3,2,1]], "result": ["Gold Medal","Silver Medal","Bronze Medal","4","5"]}, {"params": [[10,3,8,9,4]], "result": ["Gold Medal","5","Bronze Medal","Silver Medal","4"]}, {"params": [[1]], "result": ["Gold Medal"]}]}
