@@ -4,7 +4,7 @@ class Solution:
             return True # only *, no openings before
         n = len(s)
         i = 0
-        print(f"Starting open_count={open_count}, {s}")
+        print(f"Starting open_count={open_count}, open_budget={open_budget}, close_budget={close_budget}, {s}")
         while i < n:
             if s[i] == '*':
                 if open_count + open_budget < close_budget:
@@ -13,9 +13,15 @@ class Solution:
                     if open_count:
                         return self.checkSubstring(open_count - 1, s[i+1:], open_budget, close_budget)
                 elif open_count + open_budget == close_budget:
-                    return self.checkSubstring(open_count, s[i+1:], open_budget, close_budget) or self.checkSubstring(open_count - 1, s[i+1:], open_budget, close_budget) or self.checkSubstring(open_count + 1, s[i+1:], open_budget, close_budget)
+                    if self.checkSubstring(open_count, s[i+1:], open_budget, close_budget):
+                        return True
+                    if open_count > 0 and self.checkSubstring(open_count - 1, s[i+1:], open_budget, close_budget):
+                        return True
+                    return self.checkSubstring(open_count + 1, s[i+1:], open_budget, close_budget)
                 else:
-                    return self.checkSubstring(open_count - 1, s[i+1:], open_budget, close_budget) or self.checkSubstring(open_count, s[i+1:], open_budget, close_budget) or self.checkSubstring(open_count + 1, s[i+1:], open_budget, close_budget)
+                    if open_count > 0 and self.checkSubstring(open_count - 1, s[i+1:], open_budget, close_budget):
+                        return True
+                    return self.checkSubstring(open_count, s[i+1:], open_budget, close_budget) or self.checkSubstring(open_count + 1, s[i+1:], open_budget, close_budget)
             if s[i] == '(':
                 open_budget -= 1
                 open_count += 1
