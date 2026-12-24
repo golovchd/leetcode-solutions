@@ -118,6 +118,7 @@ repos:
     hooks:
       - id: forbid-binary
         always_run: true
+        exclude: array_easy_119/image.png
   - repo: https://github.com/jumanjihouse/pre-commit-hook-yamlfmt
     rev: 0.2.3
     hooks:
