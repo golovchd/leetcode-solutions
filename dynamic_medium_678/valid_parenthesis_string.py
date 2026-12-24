@@ -38,17 +38,25 @@ class Solution:
         open_budget = 0
         close_budget = 0
         first_non_star = -1
-        n = len(s)
+        last_non_star = -1
+        len(s)
         for i in range(len(s)):
             if s[i] == '(':
                 open_budget += 1
                 if first_non_star == -1:
                     first_non_star = i
+                last_non_star = i
             elif s[i] == ')':
                 close_budget += 1
                 if first_non_star == -1:
                     first_non_star  = i
-        if 2 * first_non_star - n > 0:
-            return self.checkSubstring(0, s[2 * first_non_star - n:], open_budget, close_budget)
+                last_non_star = i
+        if open_budget == 0 and close_budget == 0:
+            print(f"{s} is True")
+            return True
+        if 2 * first_non_star - last_non_star - 1 > 0:
+            res = self.checkSubstring(0, s[2 * first_non_star - last_non_star - 1:], open_budget, close_budget)
         else:
-            return self.checkSubstring(0, s, open_budget, close_budget)
+            res = self.checkSubstring(0, s, open_budget, close_budget)
+        print(f"{s} is {res}")
+        return res

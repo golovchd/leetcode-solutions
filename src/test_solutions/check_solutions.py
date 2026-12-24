@@ -73,6 +73,7 @@ def run_test(solution_file: Path) -> int:
 
     result = 0
     for test_case in test_cases:
+        logger.debug(f"Starting test case {test_case}")
         try:
             test_result = call_test(solution_file, test_function_name, test_case[PARAMS_REF])
         except TimeoutError:
@@ -91,6 +92,7 @@ def run_test(solution_file: Path) -> int:
             logger.error(f"{solution_file} failed on {test_case[PARAMS_REF]}, got {test_result}, expected {test_case[RESULT_REF]}")
             result += 1
 
+    logger.info(f"Completed tests for {solution_file}")
     return result
 
 
