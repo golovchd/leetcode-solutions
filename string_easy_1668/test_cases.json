@@ -1,0 +1,1 @@
+{"function_name": "maxRepeating", "test_cases": [{"params": ["ababc", "ab"], "result": 2}, {"params": ["ababc", "ba"], "result": 1}, {"params": ["ababc", "ac"], "result": 0}, {"params": ["aaabaaaabaaabaaaabaaaabaaaabaaaaba", "aaaba"], "result": 5}, {"params": ["aaaaa", "aaa"], "result": 1}, {"params": ["aabcccbbbcabbaccccbccccaaabcbacbbb", "bb"], "result": 1}]}

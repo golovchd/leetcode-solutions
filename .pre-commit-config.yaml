@@ -102,6 +102,8 @@ repos:
     rev: v1.52.0
     hooks:
       - id: typos
+        exclude_types: [json]
+        exclude: string_easy_1668/README.md
   - repo: https://github.com/jumanjihouse/pre-commit-hook-yamlfmt
     rev: 0.2.3
     hooks:
