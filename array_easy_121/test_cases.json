@@ -1,0 +1,1 @@
+{"function_name": "maxProfit", "test_cases": [{"params": [[7,1,5,3,6,4]], "result": 5}, {"params": [[7,6,4,3,1]], "result": 0}, {"params": [[7,3,5,6,1,4]], "result": 3}]}
