@@ -1,0 +1,1 @@
+{"function_name": "isSubsequence", "test_cases": [{"params": ["abc", "ahbgdc"], "result": true}, {"params": ["axc", "ahbgdc"], "result": false}, {"params": ["aaaaaa", "bbaaaa"], "result": false}]}
